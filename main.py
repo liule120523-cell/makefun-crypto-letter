@@ -16,7 +16,8 @@ You paid some today. It does not make you careless or finished; it makes you som
 def main() -> None:
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LETTER, encoding="utf-8")
+    text = LETTER if LETTER.endswith("\n") else LETTER + "\n"
+    (output_dir / "entry.txt").write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
